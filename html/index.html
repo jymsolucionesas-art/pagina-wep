@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARMAL | Logística Global</title>
+
+    <style>
+        :root {
+            --primary-blue: #0b57d0;
+            --whatsapp-green: #25D366;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* HEADER WITH GLASSMORPHISM */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 6%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            gap: 20px;
+        }
+
+        .logo {
+            flex-shrink: 0;
+            perspective: 1000px;
+        }
+
+        .logo-img {
+            height: 55px;
+            transition: transform 0.1s ease-out;
+            cursor: pointer;
+            display: block;
+            /* Placeholder style if image is missing */
+            min-width: 120px;
+            background: #eee; 
+            border-radius: 4px;
+        }
+
+        /* MARQUEE CONTAINER */
+        .center-text {
+            flex: 1;
+            overflow: hidden;
+            background: rgba(0,0,0,0.03);
+            border-radius: 20px;
+            padding: 5px 0;
+        }
+
+        .marquee {
+            white-space: nowrap;
+            font-weight: 500;
+            font-size: 14px;
+            color: #444;
+            display: inline-block;
+            animation: marqueeMove 20s linear infinite;
+        }
+
+        @keyframes marqueeMove {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .socials svg {
+            transition: transform 0.2s;
+        }
+
+        .socials svg:hover {
+            transform: translateY(-3px);
+        }
+
+        /* HERO SECTION */
+        /* CAMBIA LA URL AQUÍ: reemplaza 'baños.png' con el nombre de tu imagen */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('WhatsApp Image 2026-03-16 at 6.19.49 PM.jpeg') center/cover no-repeat;
+            padding: 80px 6%;
+        }
+
+        .carousel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            position: relative;
+            overflow: visible;
+            border-radius: 15px;
+            box-shadow: none;
+            background: transparent;
+            width: auto;
+            height: auto;
+        }
+
+        .slide { display: none; }
+          .slide img {
+              width: auto;
+              height: auto;
+              max-width: 100vw;
+              max-height: 70vh;
+              object-fit: contain;
+              background: transparent;
+              display: block;
+        }
+
+        /* CONTENT AREA */
+        .content {
+            padding: 80px 10%;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        /* LOCATION BOX */
+        .location {
+            position: static;
+            margin: 80px auto;
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(11, 87, 208, 0.15);
+            overflow: hidden;
+            transition: transform 0.3s;
+            padding: 30px;
+            border-top: 5px solid var(--primary-blue);
+        }
+
+        .location h3 {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .location p:first-of-type {
+            color: #666;
+            font-size: 15px;
+            margin: 0 0 20px 0;
+        }
+
+        .location iframe {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            background: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            transition: all 0.3s;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 85%;
+            max-width: 1000px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: flex;
+            gap: 30px;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-carousel {
+            width: 100%;
+            height: 300px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .modal-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-right h2 {
+            color: var(--primary-blue);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .modal-right p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .modal-right ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .modal-right li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #666;
+        }
+
+        .modal-right li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 30px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #0b57d0;
+        }
+
+        @media(max-width: 768px){
+            .modal-content {
+                flex-direction: column;
+                width: 90%;
+            }
+            .modal-carousel {
+                height: 250px;
+            }
+        }
+
+        @media(max-width:768px){
+            .center-text { display: none; }
+            .hero { padding: 40px 5%; }
+            .slide img { height: 250px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">
+        <img src="Letrero ARMAL.png" alt="ARMAL LOGO" class="logo-img" id="logoArmal" onerror="this.src='https://via.placeholder.com/150x50?text=ARMAL+LOGISTICS'">
+    </div>
+
+    <div class="center-text">
+        <div class="marquee">🚀 somos representantespara colombia   •marca ARMAL  • Soporte 24/7</div>
+    </div>
+
+    <div class="socials">
+        <a href="https://instagram.com/jjymsoluciones" target="_blank">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#E1306C"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm9.5 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        </a>
+        <a href="https://facebook.com/JJYMsoluciones" target="_blank">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.88 3.78-3.88 1.09 0 2.23.19 2.23.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12"/></svg>
+        </a>
+    </div>
+</div>
+
+<section class="hero">
+    <div class="carousel">
+        <div class="slide"><img src="Armal Marco lima.png"></div>
+        <div class="slide"><img src="Armal marco puerta rosado.png"></div>
+        <div class="slide"><img src="Armal Rojo.png"></div>
+
+    </div>
+</section>
+
+<section style="padding: 80px 10%; background: linear-gradient(135deg, #f4f6fb 0%, #e8ecf5 100%);">
+    <h2 style="text-align: center; font-size: 2.2rem; color: #0b57d0; margin-bottom: 50px;">Nuestros Servicios</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto;">
+        
+        <div onclick="openModal('baños')" style="cursor: pointer;">
+            <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 30px rgba(11, 87, 208, 0.2)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.1)';">
+                <div style="height: 130px; background: #f0f0f0; border-radius: 10px; margin-bottom: 15px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <img class="carousel-baños" src="Armal Marco lima.png" style="width:100%; height:100%; object-fit: contain; display:block;">
+                    <img class="carousel-baños" src="Armal marco puerta rosado.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                    <img class="carousel-baños" src="Armal Rojo.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                </div>
+                <div style="font-size: 35px; margin-bottom: 10px;">🚻</div>
+                <h3 style="color: #0b57d0; margin: 10px 0; font-size: 18px; font-weight: 600;">Baños</h3>
+                <p style="color: #666; font-size: 13px;">Instalaciones limpias y cómodas</p>
+            </div>
+        </div>
+
+        <div onclick="openModal('duchas')" style="cursor: pointer;">
+            <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 30px rgba(11, 87, 208, 0.2)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.1)';">
+                <div style="height: 130px; background: #f0f0f0; border-radius: 10px; margin-bottom: 15px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <img class="carousel-duchas" src="Armal Marco lima.png" style="width:100%; height:100%; object-fit: contain; display:block;">
+                    <img class="carousel-duchas" src="Armal marco puerta rosado.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                    <img class="carousel-duchas" src="Armal Rojo.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                </div>
+                <div style="font-size: 35px; margin-bottom: 10px;">🚿</div>
+                <h3 style="color: #0b57d0; margin: 10px 0; font-size: 18px; font-weight: 600;">Duchas</h3>
+                <p style="color: #666; font-size: 13px;">Agua caliente disponible 24/7</p>
+            </div>
+        </div>
+
+        <div onclick="openModal('movilidad')" style="cursor: pointer;">
+            <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 30px rgba(11, 87, 208, 0.2)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.1)';">
+                <div style="height: 130px; background: #f0f0f0; border-radius: 10px; margin-bottom: 15px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <img class="carousel-movilidad" src="Armal Marco lima.png" style="width:100%; height:100%; object-fit: contain; display:block;">
+                    <img class="carousel-movilidad" src="Armal marco puerta rosado.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                    <img class="carousel-movilidad" src="Armal Rojo.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                </div>
+                <div style="font-size: 35px; margin-bottom: 10px;">♿</div>
+                <h3 style="color: #0b57d0; margin: 10px 0; font-size: 18px; font-weight: 600;">Movilidad Reducida</h3>
+                <p style="color: #666; font-size: 13px;">Acceso para personas con discapacidad</p>
+            </div>
+        </div>
+
+        <div onclick="openModal('lavamanos')" style="cursor: pointer;">
+            <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 30px rgba(11, 87, 208, 0.2)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.1)';">
+                <div style="height: 130px; background: #f0f0f0; border-radius: 10px; margin-bottom: 15px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <img class="carousel-lavamanos" src="Armal Marco lima.png" style="width:100%; height:100%; object-fit: contain; display:block;">
+                    <img class="carousel-lavamanos" src="Armal marco puerta rosado.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                    <img class="carousel-lavamanos" src="Armal Rojo.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                </div>
+                <div style="font-size: 35px; margin-bottom: 10px;">🚰</div>
+                <h3 style="color: #0b57d0; margin: 10px 0; font-size: 18px; font-weight: 600;">Lavamanos</h3>
+                <p style="color: #666; font-size: 13px;">Puntos de agua para limpieza personal</p>
+            </div>
+        </div>
+
+        <div onclick="openModal('repuestos')" style="cursor: pointer;">
+            <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 12px 30px rgba(11, 87, 208, 0.2)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.1)';">
+                <div style="height: 130px; background: #f0f0f0; border-radius: 10px; margin-bottom: 15px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <img class="carousel-repuestos" src="Armal Marco lima.png" style="width:100%; height:100%; object-fit: contain; display:block;">
+                    <img class="carousel-repuestos" src="Armal marco puerta rosado.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                    <img class="carousel-repuestos" src="Armal Rojo.png" style="width:100%; height:100%; object-fit: contain; display:none;">
+                </div>
+                <div style="font-size: 35px; margin-bottom: 10px;">🔧</div>
+                <h3 style="color: #0b57d0; margin: 10px 0; font-size: 18px; font-weight: 600;">Repuestos</h3>
+                <p style="color: #666; font-size: 13px;">Piezas y accesorios de calidad</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="content">
+    <h2>Soluciones de Carga Global</h2>
+    <p>Optimizamos su cadena de suministro con tecnología de vanguardia y una red global que garantiza que sus productos lleguen a tiempo, siempre. Desde Bucaramanga para el mundo.</p>
+    <p><strong>Dirección:</strong> Cl. 70 #06-19 Bodega 1, Bucaramanga, Santander</p>
+    <div style="margin-top:40px; display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+        <div style="background:white; padding:20px; border-radius:10px; width:200px; box-shadow:0 4px 10px rgba(0,0,0,0.05)">
+            <h3>Aéreo</h3>
+            <p>Rapidez sin fronteras.</p>
+        </div>
+        <div style="background:white; padding:20px; border-radius:10px; width:200px; box-shadow:0 4px 10px rgba(0,0,0,0.05)">
+            <h3>Marítimo</h3>
+            <p>Capacidad masiva.</p>
+        </div>
+    </div>
+</section>
+
+<a class="whatsapp" href="https://wa.me/573162463825?text=Hola,%20busco%20información" target="_blank">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a8.368 8.368 0 00-8.239 8.375c0 1.87.505 3.701 1.469 5.31L1.097 23.558l5.592-1.47c1.554.846 3.322 1.291 5.123 1.291 4.601 0 8.362-3.763 8.362-8.368s-3.758-8.368-8.362-8.368"/></svg>
+</a>
+
+<!-- MODAL PARA SERVICIOS -->
+<div id="serviceModal" class="modal" onclick="if(event.target === this) closeModal();">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-left">
+            <div class="modal-carousel">
+                <img id="modalImage" src="" alt="Servicio">
+            </div>
+            <button onclick="prevModalImage()" style="padding: 10px 20px; background: #0b57d0; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;">← Anterior</button>
+            <button onclick="nextModalImage()" style="padding: 10px 20px; background: #0b57d0; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;">Siguiente →</button>
+        </div>
+        <div class="modal-right">
+            <h2 id="modalTitle">Título del Servicio</h2>
+            <p id="modalDescription">Descripción del servicio</p>
+            <ul id="modalFeatures"></ul>
+        </div>
+    </div>
+</div>
+
+<!-- MAPA AL FINAL DE LA PÁGINA -->
+<div class="location">
+    <h3>🚻 Baños Portátiles JJYM Soluciones</h3>
+    <iframe
+        width="100%"
+        height="450"
+        frameborder="0" style="border:0"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d500!2d-73.127083!3d7.090527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e68e8b8b8b8b8b9%3A0x0!2zQ2wuIDcwICMwNi0xOSBCb2RlZ2EgMSwgQnVjYXJhbWFuZ2EsIFNhbnRhbmRlcg!5e0!3m2!1ses!2sco!4v1620000000000&markers=color:blue%7Clabel:B%7C7.090527,-73.127083"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+
+<script>
+    // Carousel Logic
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlides(){
+        slides.forEach(s => s.style.display = 'none');
+        slideIndex++;
+        if(slideIndex > slides.length){ slideIndex = 1; }
+        slides[slideIndex-1].style.display = 'block';
+        setTimeout(showSlides, 4000);
+    }
+    showSlides();
+
+    // Service Carousels Logic
+    const serviceCarousels = ['baños', 'duchas', 'movilidad', 'lavamanos', 'repuestos'];
+    const carouselIndexes = {};
+
+    function initServiceCarousels(){
+        serviceCarousels.forEach(service => {
+            carouselIndexes[service] = 0;
+            rotateCarousel(service);
+        });
+    }
+
+    function rotateCarousel(service){
+        const images = document.querySelectorAll(`.carousel-${service}`);
+        if(images.length === 0) return;
+
+        images.forEach(img => img.style.display = 'none');
+        carouselIndexes[service]++;
+        if(carouselIndexes[service] > images.length){ carouselIndexes[service] = 1; }
+        images[carouselIndexes[service] - 1].style.display = 'block';
+        setTimeout(() => rotateCarousel(service), 4000);
+    }
+
+    initServiceCarousels();
+
+    // 3D Logo Logic (Fixed and Cleaned)
+    const logo = document.getElementById('logoArmal');
+
+    logo.addEventListener('mousemove', (e) => {
+        const rect = logo.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = -(y - centerY) / 8;
+        const rotateY = (x - centerX) / 8;
+
+        logo.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.1)`;
+    });
+
+    logo.addEventListener('mouseleave', () => {
+        logo.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+    });
+
+    // MODAL LOGIC
+    const modalData = {
+        baños: {
+            title: '🚻 Baños',
+            description: 'Contamos con instalaciones de baños limpias, modernas y cómodas para nuestros clientes. Disponibles 24/7 con mantenimiento constante.',
+            features: ['Instalaciones limpias', 'Mantenimiento 24/7', 'Acceso rápido', 'Privacidad garantizada']
+        },
+        duchas: {
+            title: '🚿 Duchas',
+            description: 'Servicio de duchas con agua caliente disponible a cualquier hora del día. Perfectas para refrescarte después de un viaje largo.',
+            features: ['Agua caliente', 'Disponible 24/7', 'Privacidad total', 'Ambiente limpio']
+        },
+        movilidad: {
+            title: '♿ Movilidad Reducida',
+            description: 'Instalaciones completamente adaptadas para personas con discapacidad o movilidad reducida. Acceso sin barreras y servicios especializados.',
+            features: ['Rampas de acceso', 'Espacios amplios', 'Baños adaptados', 'Atención personalizada']
+        },
+        lavamanos: {
+            title: '🚰 Lavamanos',
+            description: 'Puntos de agua estratégicamente ubicados para la limpieza personal de manos y cara. Agua potable y jabón disponibles 24/7.',
+            features: ['Agua potable', 'Jabón incluido', 'Disponible 24/7', 'Ubicación estratégica']
+        },
+        repuestos: {
+            title: '🔧 Repuestos',
+            description: 'Amplio catálogo de repuestos y accesorios para vehículos de todas las marcas. Garantía y asesoría técnica incluida.',
+            features: ['Repuestos originales', 'Accesorios varios', 'Garantía', 'Asesoría técnica']
+        }
+    };
+
+    let currentModalService = null;
+    let currentModalImageIndex = 0;
+    const modalImages = {
+        baños: ['Armal Marco lima.png', 'Armal marco puerta rosado.png', 'Armal Rojo.png'],
+        duchas: ['Armal Marco lima.png', 'Armal marco puerta rosado.png', 'Armal Rojo.png'],
+        movilidad: ['Armal Marco lima.png', 'Armal marco puerta rosado.png', 'Armal Rojo.png'],
+        lavamanos: ['Armal Marco lima.png', 'Armal marco puerta rosado.png', 'Armal Rojo.png'],
+        repuestos: ['Armal Marco lima.png', 'Armal marco puerta rosado.png', 'Armal Rojo.png']
+    };
+
+    function openModal(service){
+        currentModalService = service;
+        currentModalImageIndex = 0;
+        const data = modalData[service];
+        
+        document.getElementById('modalTitle').textContent = data.title;
+        document.getElementById('modalDescription').textContent = data.description;
+        
+        const featuresHtml = data.features.map(feature => `<li>${feature}</li>`).join('');
+        document.getElementById('modalFeatures').innerHTML = featuresHtml;
+        
+        updateModalImage();
+        document.getElementById('serviceModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(){
+        document.getElementById('serviceModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function updateModalImage(){
+        const images = modalImages[currentModalService];
+        const modalImage = document.getElementById('modalImage');
+        modalImage.src = images[currentModalImageIndex];
+    }
+
+    function nextModalImage(){
+        const images = modalImages[currentModalService];
+        currentModalImageIndex = (currentModalImageIndex + 1) % images.length;
+        updateModalImage();
+    }
+
+    function prevModalImage(){
+        const images = modalImages[currentModalService];
+        currentModalImageIndex = (currentModalImageIndex - 1 + images.length) % images.length;
+        updateModalImage();
+    }
+
+    // Cerrar modal al presionar ESC
+    document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape') closeModal();
+    });
+</script>
+
+</body>
+</html>
